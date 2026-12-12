@@ -7,18 +7,18 @@ import sys
 
 #0, 1, 1, 2, 3, 5, 8, 13, ...
 #                      ^
-def fib(n, n_temp):
-    if n == n_temp:
+def fib(posicao, posicao_atual):
+    if posicao == posicao_atual:
         return 
 
 def main():
-    n = int(sys.argv[1])
-    if n == 0:
+    posicao = int(sys.argv[1])
+    if posicao == 0:
         print(0)
-    elif n <= 2:
+    elif posicao <= 2:
         print(1)
     else:
-        print(f"Fib({n}) = {fib(n, 3, )}")
+        print(f"Fib({posicao}) = {fib(posicao, 3, )}")
 
 if __name__ == "__main__":
     main()

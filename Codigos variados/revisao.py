@@ -49,14 +49,14 @@ c = 5
 b = 5
 
 if (c > b):
-    d = c + b
-    print(f"Resultado: {d}")
+    resultado = c + b
+    print(f"Resultado: {resultado}")
 elif c == b:
-    d = c ** b
-    print(f"Resultado {d}")
+    resultado = c ** b
+    print(f"Resultado {resultado}")
 else:
-    d = c - b
-    print(f"Resultado: {d}")
+    resultado = c - b
+    print(f"Resultado: {resultado}")
 ### -----
 ### 5. Usando bibliotecas do Python
 ### -----
@@ -73,20 +73,20 @@ print(f"{raiz(4)}")
 ### vetores --> numpy
 import numpy as np
 
-v1 = np.zeros(3)
-print(v1)
+vetor_zeros = np.zeros(3)
+print(vetor_zeros)
 
-v2 = np.ones(3)
-print(v2)
+vetor_uns = np.ones(3)
+print(vetor_uns)
 
-v3 = np.arange(5)
-print(v3)
+vetor_sequencia = np.arange(5)
+print(vetor_sequencia)
 
-v4 = np.arange(2,5)
-print(v4)
+vetor_intervalo = np.arange(2,5)
+print(vetor_intervalo)
 
-v5 = np.repeat("teste", 10)
-print(v5)
+vetor_texto = np.repeat("teste", 10)
+print(vetor_texto)
 # cria um vetor entre 0 e 1 com '0.1 saltos'
 
 np.arange(0, 1, 0.1)
@@ -97,14 +97,14 @@ np.arange(0, 10, 2)
 ### -----
 # estruturas de controle
 
-for i in v4:
-    print(f"Valor: {i}")
-for i in np.arange(len(v4)): 
-    print(f"Indice: {i} | Valor: {v4[i]}")
-[print(i) for i in v3]
+for valor in vetor_intervalo:
+    print(f"Valor: {valor}")
+for i in np.arange(len(vetor_intervalo)): 
+    print(f"Indice: {i} | Valor: {vetor_intervalo[i]}")
+[print(valor) for valor in vetor_sequencia]
 i = 0
-while i < len(v4):
-    print(v4[i])
+while i < len(vetor_intervalo):
+    print(vetor_intervalo[i])
     i += 1
 ### -----
 ### 8. Funções
@@ -137,34 +137,34 @@ print(f"{subtrai(5,6)}")
 # a função reshape transforma um vetor (1xT) em uma matriz (M, N)
 np.arange(12) #1x12
 np.arange(12).reshape(4,3) #4x3
-m1 = np.zeros(12).reshape(4,3)
-print(m1)
+matriz_zeros = np.zeros(12).reshape(4,3)
+print(matriz_zeros)
 
-m2 = np.arange(12).reshape(4,3)
-print(m2)
+matriz_sequencia = np.arange(12).reshape(4,3)
+print(matriz_sequencia)
 # acessando valores na linha 2 e coluna 2
 # lembrem-se que o índice começa do valor 0
-m2[2,2]
+matriz_sequencia[2,2]
 # recuperando apenas a 1a linha
-m2[0, :]
+matriz_sequencia[0, :]
 # recuperando apenas os valores da 1a linha e das 2 primeiras colunas
-m2[0, 0:2]
+matriz_sequencia[0, 0:2]
 # recuperando apenas os valores da 1a coluna
-m2[:, 0]
-print(m1)
+matriz_sequencia[:, 0]
+print(matriz_zeros)
 print("----")
-print(m2)
+print(matriz_sequencia)
 # concatenando duas matrizes
-m3 = np.append(m1, m2, axis=1)
-m3
-print(f"m1 = {m1.shape}")
-print(f"m2 = {m2.shape}")
-print(f"m3 = {m3.shape}")
+matriz_concatenada = np.append(matriz_zeros, matriz_sequencia, axis=1)
+matriz_concatenada
+print(f"m1 = {matriz_zeros.shape}")
+print(f"m2 = {matriz_sequencia.shape}")
+print(f"m3 = {matriz_concatenada.shape}")
 ### -----
 ### 13. Salvando em arquivos 
 ### -----
 #salvando em arquivo
-np.savetxt("teste.csv", m3, delimiter=",")
+np.savetxt("teste.csv", matriz_concatenada, delimiter=",")
 #lendo de um arquivo
 np.genfromtxt("teste.csv", delimiter=',')
 
@@ -176,14 +176,14 @@ np.genfromtxt("teste.csv", delimiter=',')
 #--Instancia é trazer do abstrato para o concreto--
 class robo:
     def __init__(self):
-        self.id = ""
+        self.identificador = ""
         self.amigo = None
-    def define_id(self, i):
-        self.id = i
+    def define_id(self, identificador):
+        self.identificador = identificador
     def mostra_id(self):
-        return self.id
-    def define_amigo(self, a):
-        self.amigo = a
+        return self.identificador
+    def define_amigo(self, amigo):
+        self.amigo = amigo
     def mostra_amigo():
         return self.amigo.mostra_id()
 saulo = robo()

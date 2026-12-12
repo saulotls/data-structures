@@ -2,13 +2,13 @@ import numpy as np
 import sys
 
 class Lista:
-    def __init__(self, m):
-        self.max = m
-        self.tam = 0
-        self.elems = np.zeros(self.max)
+    def __init__(self, capacidade):
+        self.capacidade = capacidade
+        self.tamanho = 0
+        self.elementos = np.zeros(self.capacidade)
 
     def isEmpty(self):
-        if self.tam == 0:
+        if self.tamanho == 0:
             print(f"Lista Vazia")
             return True
         else:
@@ -16,32 +16,32 @@ class Lista:
             return False
 
     def imprimir(self):
-        for i in np.arange(self.tam):
-            print(self.elems[i])
+        for i in np.arange(self.tamanho):
+            print(self.elementos[i])
 
-    def inserir(self, e):
-        if self.tam == self.max:
+    def inserir(self, elemento):
+        if self.tamanho == self.capacidade:
             print("Erro, lista cheia")
         else:
-            self.elems[self.tam] = e
-            self.tam += 1
+            self.elementos[self.tamanho] = elemento
+            self.tamanho += 1
 
     def limpar(self):
-        self.tam = 0
+        self.tamanho = 0
 
 def main():
-    n = int(sys.argv[1])
-    l = Lista(n)
-    l.isEmpty()
-    l.inserir(5)
-    l.inserir(10)
-    l.inserir(15)
-    l.inserir(20)
-    l.isEmpty()
-    l.imprimir()
-    l.limpar()
-    l.isEmpty()
-    l.imprimir()
+    capacidade = int(sys.argv[1])
+    lista = Lista(capacidade)
+    lista.isEmpty()
+    lista.inserir(5)
+    lista.inserir(10)
+    lista.inserir(15)
+    lista.inserir(20)
+    lista.isEmpty()
+    lista.imprimir()
+    lista.limpar()
+    lista.isEmpty()
+    lista.imprimir()
 
 if __name__ == "__main__":
     main()
