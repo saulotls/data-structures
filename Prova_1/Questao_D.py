@@ -6,74 +6,74 @@ class No:
     def __init__(self, nome, idade):
         self.nome = nome
         self.idade = idade
-        self.next_n = None
-        self.next_i = None
+        self.next_por_nome = None
+        self.next_por_idade = None
     
 class Multilista:
     def __init__(self):
-        self.head_n = self.new_list()
-        self.head_i = self.new_list()
+        self.head_por_nome = self.new_list()
+        self.head_por_idade = self.new_list()
     def new_list(self):
         return None
     
     def insert_n(self, no):
-        if self.head_n == None:
-            self.head_n = no
+        if self.head_por_nome == None:
+            self.head_por_nome = no
         else:
-            tmp = self.head_n
-            if no.nome < tmp.nome:
-                no.next_n = tmp
-                self.head_n = no
-            elif tmp.next_n != None:
+            atual = self.head_por_nome
+            if no.nome < atual.nome:
+                no.next_por_nome = atual
+                self.head_por_nome = no
+            elif atual.next_por_nome != None:
                 inseriu = False
-                while tmp.next_n != None:
-                    if no.nome < tmp.next_n.nome:
-                        no.next_n = tmp.next_n
-                        tmp.next_n = no
+                while atual.next_por_nome != None:
+                    if no.nome < atual.next_por_nome.nome:
+                        no.next_por_nome = atual.next_por_nome
+                        atual.next_por_nome = no
                         inseriu = True
                         break
                     else:
-                        tmp = tmp.next_n
+                        atual = atual.next_por_nome
                 if not inseriu:
-                    tmp.next_n = no
+                    atual.next_por_nome = no
             else:
-                tmp.next_n = no
+                atual.next_por_nome = no
     def insert_i(self, no):
-        if self.head_i == None:
-            self.head_i = no
+        if self.head_por_idade == None:
+            self.head_por_idade = no
         else:
-            tmp = self.head_i
-            if no.idade < tmp.idade:
-                no.next_i = tmp
-                self.head_i = no
-            elif tmp.next_i != None:
+            atual = self.head_por_idade
+            if no.idade < atual.idade:
+                no.next_por_idade = atual
+                self.head_por_idade = no
+            elif atual.next_por_idade != None:
                 inseriu = False
-                while tmp.next_i != None:
-                    if no.idade < tmp.next_i.idade:
-                        no.next_i = tmp.next_i
-                        tmp.next_i = no
+                while atual.next_por_idade != None:
+                    if no.idade < atual.next_por_idade.idade:
+                        no.next_por_idade = atual.next_por_idade
+                        atual.next_por_idade = no
                         inseriu = True
                         break
                     else:
-                        tmp = tmp.next_i
+                        atual = atual.next_por_idade
                 if not inseriu:
-                    tmp.next_i = no
+                    atual.next_por_idade = no
             else:
-                tmp.next_i = no
+                atual.next_por_idade = no
             
     def display(self):
-        p = self.head_n
-        i = self.head_i
-        while p != None:
-            print(f"{p.nome} {p.idade} | {i.nome} {i.idade}")
-            p = p.next_n
-            i = i.next_i
+        atual_nome = self.head_por_nome
+        atual_idade = self.head_por_idade
+        while atual_nome != None:
+            print(f"{atual_nome.nome} {atual_nome.idade} | {atual_idade.nome} {atual_idade.idade}")
+            atual_nome = atual_nome.next_por_nome
+            atual_idade = atual_idade.next_por_idade
             
             
 
-n = int(input())
+quantidade = int(input())
 lista = Multilista()
-for i in np.arange(0, n):
+for i in np.arange(0, quantidade):
     nome, idade = input().split()
     idade = int(idade)
     no = No(nome, idade)

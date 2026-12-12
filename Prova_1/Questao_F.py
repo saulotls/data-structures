@@ -1,136 +1,136 @@
 import numpy as np
 class Bloco:
-    def __init__(self, id, tam):
-        self.id = id
-        self.t = tam
+    def __init__(self, identificador, tam):
+        self.identificador = identificador
+        self.tamanho = tam
         self.next = None
         
 class Memoria:
-    def __init__(self, max):
-        self.head = self.new("0", max)
-        self.max = max
-        self.busy = 0
-        self.free = max
+    def __init__(self, tamanho_total):
+        self.head = self.new("0", tamanho_total)
+        self.tamanho_total = tamanho_total
+        self.memoria_ocupada = 0
+        self.memoria_livre = tamanho_total
         
-    def new(self, id, max):
-        b = Bloco(id, max)
-        return b
+    def new(self, identificador, tamanho):
+        bloco = Bloco(identificador, tamanho)
+        return bloco
     
-    def insert(self, b_in):
+    def insert(self, novo_bloco):
         #ou tá toda livre ou toda ocupada
-        if self.head.t == self.max:
-            if self.head.id == "0":
-                #insere novo bloco no head. A questao garante que será menor que self.max
-                b_in.next = self.head
-                self.head = b_in
+        if self.head.tamanho == self.tamanho_total:
+            if self.head.identificador == "0":
+                #insere novo bloco no head. A questao garante que será menor que self.tamanho_total
+                novo_bloco.next = self.head
+                self.head = novo_bloco
                 #update memoria free
-                b_in.next.t -= b_in.t
-                self.update_mem("busy", b_in.t)
+                novo_bloco.next.tamanho -= novo_bloco.tamanho
+                self.update_mem("busy", novo_bloco.tamanho)
             #else: nada acontece pois memoria está toda ocupada
         else:
             #casos em que memoria nao está toda livre nem toda cheia
             #se tiver espaco na memoria para alocar novo bloco (mesmo que esteja em blocos separados)
-            if self.free >= b_in.t:
-                tmp = self.head
-                #percorre a lista à procura de um bloco com espaço para alocar b_in
-                while tmp != None:
+            if self.memoria_livre >= novo_bloco.tamanho:
+                atual = self.head
+                #percorre a lista à procura de um bloco com espaço para alocar novo_bloco
+                while atual != None:
                     #Caso encontre um bloco vazio (pode ser o primeiro ou nao)
-                    if tmp.id == "0":
+                    if atual.identificador == "0":
                         #caso tenha mais tamanho que o necessario para alocar novo bloco
-                        if tmp.t > b_in.t:
-                            h = self.find_prev(tmp)
+                        if atual.tamanho > novo_bloco.tamanho:
+                            anterior = self.find_prev(atual)
                             
-                            if h != None:
-                                h.next = b_in
-                            #o erro estava aqui. pois h só é None, se h=tmp=self.head
+                            if anterior != None:
+                                anterior.next = novo_bloco
+                            #o erro estava aqui. pois anterior só é None, se anterior=atual=self.head
                             else:
-                                self.head = b_in
-                            b_in.next = tmp
-                            tmp.t -= b_in.t
-                            self.update_mem("busy", b_in.t)
+                                self.head = novo_bloco
+                            novo_bloco.next = atual
+                            atual.tamanho -= novo_bloco.tamanho
+                            self.update_mem("busy", novo_bloco.tamanho)
                             break
                         #caso o bloco livre seja do mesmo tamanho a ser inserido
-                        elif tmp.t == b_in.t:
-                            tmp.id = b_in.id
-                            self.update_mem("busy", b_in.t)
+                        elif atual.tamanho == novo_bloco.tamanho:
+                            atual.identificador = novo_bloco.identificador
+                            self.update_mem("busy", novo_bloco.tamanho)
                             break
                         #caso o tamanho do bloco livre seja menor que o bloco a ser inserido
                         else:
                             #verifica se o restante da memoria livre já nao pode alocar o novo bloco
-                            if (self.free - tmp.t) < b_in.t:
+                            if (self.memoria_livre - atual.tamanho) < novo_bloco.tamanho:
                                 break
                             #caso contrario, segue o loop
                     #caso contrario, segue o loop
-                    tmp = tmp.next            
+                    atual = atual.next            
             # else: nada será feito pois nao tem memoria livre suficiente
     
-    def libera(self, id):
-        #nao esquecer do caso 0 X 0 && id = X
-        tmp = self.head
+    def libera(self, identificador):
+        #nao esquecer do caso 0 X 0 && identificador = X
+        atual = self.head
         #para garantir, vou percorrer a lista inteira
-        while tmp != None:
+        while atual != None:
             #caso encontre o bloco a ser liberado
-            if tmp.id == id:
-                tmp.id = "0"
-                self.update_mem("free", tmp.t)
+            if atual.identificador == identificador:
+                atual.identificador = "0"
+                self.update_mem("free", atual.tamanho)
                 #aglutina bloco posterior
-                if tmp.next != None:
-                    if tmp.next.id == "0":
-                        tmp.t += tmp.next.t
-                        tmp.next = tmp.next.next
+                if atual.next != None:
+                    if atual.next.identificador == "0":
+                        atual.tamanho += atual.next.tamanho
+                        atual.next = atual.next.next
                 #aglutina bloco anterior, caso exista
-                prev = self.find_prev(tmp)
+                anterior = self.find_prev(atual)
                 #aqui tava dando runtime error
-                if prev != None:
-                    if prev.id == "0":
-                        prev.t += tmp.t
-                        prev.next = tmp.next 
+                if anterior != None:
+                    if anterior.identificador == "0":
+                        anterior.tamanho += atual.tamanho
+                        anterior.next = atual.next 
                 break
-            tmp = tmp.next
+            atual = atual.next
             #else: segue o loop
     #busca o no anterior ao no em questao para fazer o link corretamente
-    def find_prev(self, tmp):
-        h = self.head
-        # tmp é self.head.
-        if h == tmp:
+    def find_prev(self, bloco):
+        atual = self.head
+        # bloco é self.head.
+        if atual == bloco:
             return None
         else:
-            while h.next != tmp:
-                h = h.next
-        return h
+            while atual.next != bloco:
+                atual = atual.next
+        return atual
     #atualiza quantidade de memoria livre ou ocupada de acordo com a funcao (insert ou libera)
-    def update_mem(self, op, t):
-        if op == "busy":
-            self.busy += t
-            self.free -= t
-        if op == "free":
-            self.busy -= t
-            self.free += t
+    def update_mem(self, operacao, quantidade):
+        if operacao == "busy":
+            self.memoria_ocupada += quantidade
+            self.memoria_livre -= quantidade
+        if operacao == "free":
+            self.memoria_ocupada -= quantidade
+            self.memoria_livre += quantidade
                 
     def display(self):
-        tmp = self.head
-        while tmp.next != None:
-            if tmp.id == "0":
-                print(int(tmp.id), end=" ")
+        atual = self.head
+        while atual.next != None:
+            if atual.identificador == "0":
+                print(int(atual.identificador), end=" ")
             else:
-                print(tmp.id, end=" ")
-            tmp = tmp.next
-        if tmp.id == "0":
-            print(int(tmp.id))
+                print(atual.identificador, end=" ")
+            atual = atual.next
+        if atual.identificador == "0":
+            print(int(atual.identificador))
         else:
-            print(tmp.id)
-        print(self.busy)
-        print(self.free)
+            print(atual.identificador)
+        print(self.memoria_ocupada)
+        print(self.memoria_livre)
         
-max, n = map(int, input().split())
-mem = Memoria(max)
-for i in np.arange(n):
-    op, tam, id = input().split()
-    op = int(op)
+tamanho_total, quantidade_operacoes = map(int, input().split())
+memoria = Memoria(tamanho_total)
+for i in np.arange(quantidade_operacoes):
+    operacao, tam, identificador = input().split()
+    operacao = int(operacao)
     tam = int(tam)
-    if op == 1:
-        b = Bloco(id, tam)
-        mem.insert(b)
-    elif op == 0:
-        mem.libera(id)
-mem.display()
+    if operacao == 1:
+        bloco = Bloco(identificador, tam)
+        memoria.insert(bloco)
+    elif operacao == 0:
+        memoria.libera(identificador)
+memoria.display()
