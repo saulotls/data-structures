@@ -1,10 +1,10 @@
 
 class No:
-    def __init__(self, id):
-        self.id = id
-        self.e = None
-        self.d = None
-        self.p = None
+    def __init__(self, valor):
+        self.valor = valor
+        self.esq = None
+        self.dir = None
+        self.pai = None
 
 class Arvore:
     def __init__(self):
@@ -16,77 +16,77 @@ class Arvore:
     def clear_tree(self):
         self.raiz = None
 
-    def add(self, r, no):
+    def add(self, raiz_subarvore, no):
         if self.raiz == None:
             self.raiz = no
         else:
-            if no.id <= r.id: # testa se esquerda
-                if r.e == None:
-                    r.e = no
-                    no.p = r
+            if no.valor <= raiz_subarvore.valor: # testa se esquerda
+                if raiz_subarvore.esq == None:
+                    raiz_subarvore.esq = no
+                    no.pai = raiz_subarvore
                 else:
-                    self.add(r.e, no)
+                    self.add(raiz_subarvore.esq, no)
             else: # testa se direita
-                if r.d == None:
-                    r.d = no
-                    no.p = r
+                if raiz_subarvore.dir == None:
+                    raiz_subarvore.dir = no
+                    no.pai = raiz_subarvore
                 else:
-                    self.add(r.d, no)
+                    self.add(raiz_subarvore.dir, no)
     
-    def find_id(self, r, id):
-        if r:
-            if id == r.id:
-                return r
-            no_id = self.find_id(r.e, id)
+    def find_id(self, raiz_subarvore, valor_busca):
+        if raiz_subarvore:
+            if valor_busca == raiz_subarvore.valor:
+                return raiz_subarvore
+            no_id = self.find_id(raiz_subarvore.esq, valor_busca)
             if no_id:
                 return no_id
-            no_id = self.find_id(r.d, id)
+            no_id = self.find_id(raiz_subarvore.dir, valor_busca)
             if no_id:
                 return no_id
             
-    def ancestral_comum_mais_proximo(self, r, x, y):
-        no_x = self.find_id(r, x)
-        no_y = self.find_id(r, y)
+    def ancestral_comum_mais_proximo(self, raiz_subarvore, valor_x, valor_y):
+        no_x = self.find_id(raiz_subarvore, valor_x)
+        no_y = self.find_id(raiz_subarvore, valor_y)
         if not no_x and not no_y:
             return "NENHUM"
         elif no_x and not no_y:
-            return x
+            return valor_x
         elif no_y and not no_x:
-            return y
+            return valor_y
         #caso encontre ambos
         #tem que procurar pai
         else:
-            if x > y:
+            if valor_x > valor_y:
                 maior = no_x
                 menor = no_y
             else:
                 maior = no_y
                 menor = no_x
-            while 1: #vai achar obrigatoriamente, pois x e y estao na arvore
-                if maior == menor: #gambiarra pra otimizar enviando so o maior.e na funcao find_id. nao procurar do lado direito...
-                    # maior = maior.p quem diria que a definicao de ancestral mudou...
+            while 1: #vai achar obrigatoriamente, pois valor_x e valor_y estao na arvore
+                if maior == menor: #gambiarra pra otimizar enviando so o maior.esq na funcao find_id. nao procurar do lado direito...
+                    # maior = maior.pai quem diria que a definicao de ancestral mudou...
                     break
-                achou = self.find_id(maior.e, menor.id) 
+                achou = self.find_id(maior.esq, menor.valor) 
                 if achou:
                     break
-                maior = maior.p
-            return maior.id
+                maior = maior.pai
+            return maior.valor
 
 
-n = int(input())
-a = Arvore()
-for i in input().split():
-    id = int(i)
-    no = No(id)
-    a.add(a.raiz, no)
-x, y = map(int, input().split())
-#casos em que ou x ou y é raiz, portanto um é pai do outro(nao tem pai em comum)
+quantidade = int(input())
+arvore = Arvore()
+for token in input().split():
+    valor = int(token)
+    no = No(valor)
+    arvore.add(arvore.raiz, no)
+valor_x, valor_y = map(int, input().split())
+#casos em que ou valor_x ou valor_y é raiz, portanto um é pai do outro(nao tem pai em comum)
 #vou fazer sem esperar que um dos dois possa ser o ancestral comum, pois nao faz sentido
-#De acordo com o exemplo 2, nao só x pode ser ancestral de si proprio, como pode estar na
+#De acordo com o exemplo 2, nao só valor_x pode ser ancestral de si proprio, como pode estar na
 #raiz da árvore...
-if x == a.raiz.id:
-    print(x)
-elif y == a.raiz.id:
-    print(y) 
+if valor_x == arvore.raiz.valor:
+    print(valor_x)
+elif valor_y == arvore.raiz.valor:
+    print(valor_y) 
 else:
-    print(a.ancestral_comum_mais_proximo(a.raiz, x, y))
+    print(arvore.ancestral_comum_mais_proximo(arvore.raiz, valor_x, valor_y))

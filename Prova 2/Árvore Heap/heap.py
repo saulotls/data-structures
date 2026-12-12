@@ -1,8 +1,8 @@
 from fila import *
 
 class No:
-    def __init__(self, v):
-        self.valor = v
+    def __init__(self, valor):
+        self.valor = valor
         self.esq = None
         self.dir = None
         self.pai = None
@@ -11,70 +11,70 @@ class Heap:
     def __init__(self):
         self.raiz = None
 
-    def inserir(self, n):
+    def inserir(self, novo_no):
         if self.raiz == None:
-            self.raiz = n
+            self.raiz = novo_no
         else:
-            self.inserir_subarvore(self.raiz, n)
+            self.inserir_subarvore(self.raiz, novo_no)
 
-    def inserir_subarvore(self, r, n):
-        f = Fila()
-        f.enfileirar(Elemento(r))
+    def inserir_subarvore(self, raiz_subarvore, novo_no):
+        fila = Fila()
+        fila.enfileirar(Elemento(raiz_subarvore))
         procurar = True
         while procurar:
-            raiz_temp = (f.desenfileirar()).valor
+            raiz_temp = (fila.desenfileirar()).valor
             if raiz_temp.esq:
-                f.enfileirar(Elemento(raiz_temp.esq))
+                fila.enfileirar(Elemento(raiz_temp.esq))
                 if raiz_temp.dir:
-                    f.enfileirar(Elemento(raiz_temp.dir))
+                    fila.enfileirar(Elemento(raiz_temp.dir))
                 else: # se direita eh None
-                    raiz_temp.dir = n
-                    n.pai = raiz_temp
-                    self.fix_up(n)
+                    raiz_temp.dir = novo_no
+                    novo_no.pai = raiz_temp
+                    self.fix_up(novo_no)
                     procurar = False
 
             else: # se esquerda eh None
-                raiz_temp.esq = n
-                n.pai = raiz_temp
-                self.fix_up(n)
+                raiz_temp.esq = novo_no
+                novo_no.pai = raiz_temp
+                self.fix_up(novo_no)
                 procurar = False
 
-    def fix_up(self, n):
-        if n.pai:
-            if n.valor < n.pai.valor:
-                temp = n.pai.valor
-                n.pai.valor = n.valor
-                n.valor = temp
-                self.fix_up(n.pai)
+    def fix_up(self, no):
+        if no.pai:
+            if no.valor < no.pai.valor:
+                valor_pai = no.pai.valor
+                no.pai.valor = no.valor
+                no.valor = valor_pai
+                self.fix_up(no.pai)
 
     def imprimir(self):
-        f = Fila()
-        f.enfileirar(Elemento(self.raiz))
+        fila = Fila()
+        fila.enfileirar(Elemento(self.raiz))
         print("Imprimindo Heap...")
-        while f.inicio:
-            temp = (f.desenfileirar()).valor
-            print(f"{temp.valor}")
-            if temp.esq:
-                f.enfileirar(Elemento(temp.esq))
+        while fila.inicio:
+            atual = (fila.desenfileirar()).valor
+            print(f"{atual.valor}")
+            if atual.esq:
+                fila.enfileirar(Elemento(atual.esq))
 
-            if temp.dir:
-                f.enfileirar(Elemento(temp.dir))
+            if atual.dir:
+                fila.enfileirar(Elemento(atual.dir))
 
 def main():
-    h = Heap()
-    h.inserir(No(9))
-    h.inserir(No(10))
-    h.inserir(No(11))
-    h.inserir(No(12))
-    h.inserir(No(13))
-    h.inserir(No(14))
-    h.inserir(No(15))
+    heap = Heap()
+    heap.inserir(No(9))
+    heap.inserir(No(10))
+    heap.inserir(No(11))
+    heap.inserir(No(12))
+    heap.inserir(No(13))
+    heap.inserir(No(14))
+    heap.inserir(No(15))
     
-    h.imprimir()
+    heap.imprimir()
 
-    h.inserir(No(7))
+    heap.inserir(No(7))
 
-    h.imprimir()
+    heap.imprimir()
 
 if __name__ == "__main__":
     main()

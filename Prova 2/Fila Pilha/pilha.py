@@ -1,8 +1,8 @@
 #import gc
 
 class No:
-    def __init__(self, v):
-        self.valor = v
+    def __init__(self, valor):
+        self.valor = valor
         self.prox = None
 
     def imprimir(self):
@@ -13,27 +13,27 @@ class Pilha:
         self.base = None
         self.topo = None
 
-    def empilhar(self, n): #push
+    def empilhar(self, novo_no): #push
         if self.base == None:
-            self.base = n
-            self.topo = n
+            self.base = novo_no
+            self.topo = novo_no
         else:
-            self.topo.prox = n
-            self.topo = n
+            self.topo.prox = novo_no
+            self.topo = novo_no
 
     def desempilhar(self):
         if self.base != None:
-            temp = self.base
-            if temp == self.topo:
+            atual = self.base
+            if atual == self.topo:
                 self.base = None
                 self.topo = None
-                del temp
+                del atual
             else:
-                while temp.prox != self.topo:
-                    temp = temp.prox
-                self.topo = temp
-                temp = temp.prox
-                del temp
+                while atual.prox != self.topo:
+                    atual = atual.prox
+                self.topo = atual
+                atual = atual.prox
+                del atual
 
 
     def imprimir(self): #da base para o topo
@@ -41,27 +41,27 @@ class Pilha:
             print("Pilha vazia")
         else:
             print("Imprimindo pilha...")
-            temp = self.base
-            while temp != self.topo:
-                print(temp.imprimir())
-                temp = temp.prox
+            atual = self.base
+            while atual != self.topo:
+                print(atual.imprimir())
+                atual = atual.prox
             print(self.topo.imprimir())
 
 def main():
-    p = Pilha()
-    p.imprimir()
-    p.empilhar(No(10))
-    p.imprimir()
+    pilha = Pilha()
+    pilha.imprimir()
+    pilha.empilhar(No(10))
+    pilha.imprimir()
     print("---")
-    p.desempilhar()
-    p.empilhar(No(100))
-    p.empilhar(No(1000))
-    p.empilhar(No(10000))
-    p.imprimir()
-    p.desempilhar()
-    p.imprimir()
-    p.empilhar(No(50000))
-    p.imprimir()
+    pilha.desempilhar()
+    pilha.empilhar(No(100))
+    pilha.empilhar(No(1000))
+    pilha.empilhar(No(10000))
+    pilha.imprimir()
+    pilha.desempilhar()
+    pilha.imprimir()
+    pilha.empilhar(No(50000))
+    pilha.imprimir()
 
 if __name__ == "__main__":
     main()

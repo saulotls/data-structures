@@ -1,7 +1,7 @@
 class No:
-    def __init__(self, v):
-        self.valor = v
-        self.prev = None
+    def __init__(self, valor):
+        self.valor = valor
+        self.anterior = None
 
 class Pilha:
     def __init__(self):
@@ -13,35 +13,35 @@ class Pilha:
             self.base = no
             self.topo = no
         else:
-            no.prev = self.topo
+            no.anterior = self.topo
             self.topo = no
     
-    def opera(self, op):
-        if op == "+":
-            self.topo.prev.valor += self.topo.valor
-            self.topo = self.topo.prev
-        elif op == "-":
-            self.topo.prev.valor -= self.topo.valor
-            self.topo = self.topo.prev
-        elif op == "*":
-            self.topo.prev.valor *= self.topo.valor
-            self.topo = self.topo.prev
-        elif op == "/":
+    def opera(self, operacao):
+        if operacao == "+":
+            self.topo.anterior.valor += self.topo.valor
+            self.topo = self.topo.anterior
+        elif operacao == "-":
+            self.topo.anterior.valor -= self.topo.valor
+            self.topo = self.topo.anterior
+        elif operacao == "*":
+            self.topo.anterior.valor *= self.topo.valor
+            self.topo = self.topo.anterior
+        elif operacao == "/":
             if self.topo.valor != 0:
-                self.topo.prev.valor //= self.topo.valor
+                self.topo.anterior.valor //= self.topo.valor
             else:
-                self.topo.prev.valor = 0
-            self.topo = self.topo.prev
+                self.topo.anterior.valor = 0
+            self.topo = self.topo.anterior
 
 
 pilha = Pilha()
 operacoes = ["+", "-", "*", "/"]
-for i in input().split():
-    if i not in operacoes:
-        v = int(i)
-        no = No(v)
+for token in input().split():
+    if token not in operacoes:
+        valor = int(token)
+        no = No(valor)
         pilha.empilhar(no)
     else:
-        c = str(i)
-        pilha.opera(c)
+        operador = str(token)
+        pilha.opera(operador)
 print(f'{pilha.base.valor}')

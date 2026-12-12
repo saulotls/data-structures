@@ -1,6 +1,6 @@
 class No:
-    def __init__(self, v):
-        self.valor = v
+    def __init__(self, valor):
+        self.valor = valor
         self.esq = None
         self.dir = None
         self.on = True
@@ -15,36 +15,36 @@ class Arvore:
     def clear_tree(self):
         self.raiz = None
 
-    def add(self, r, n):
+    def add(self, raiz_subarvore, novo_no):
         if self.raiz == None:
-            self.raiz = n
+            self.raiz = novo_no
         else:
-            if n.valor <= r.valor: # testa se esquerda
-                if r.esq == None:
-                    r.esq = n
+            if novo_no.valor <= raiz_subarvore.valor: # testa se esquerda
+                if raiz_subarvore.esq == None:
+                    raiz_subarvore.esq = novo_no
                 else:
-                    self.add(r.esq, n)
+                    self.add(raiz_subarvore.esq, novo_no)
             else: # testa se direita
-                if r.dir == None:
-                    r.dir = n
+                if raiz_subarvore.dir == None:
+                    raiz_subarvore.dir = novo_no
                 else:
-                    self.add(r.dir, n)
+                    self.add(raiz_subarvore.dir, novo_no)
 
-        #def preordem_invertida_removendo(self, r):  Uma ideia
+        #def preordem_invertida_removendo(self, raiz_subarvore):  Uma ideia
 
 
-    def preordem_invertida(self, r):
-        if r.dir:
-            self.preordem_invertida(r.dir)
-        print(r.valor, end=" ")
-        # r.on = False
-        if r.esq:
-            self.preordem_invertida(r.esq)
+    def preordem_invertida(self, raiz_subarvore):
+        if raiz_subarvore.dir:
+            self.preordem_invertida(raiz_subarvore.dir)
+        print(raiz_subarvore.valor, end=" ")
+        # raiz_subarvore.on = False
+        if raiz_subarvore.esq:
+            self.preordem_invertida(raiz_subarvore.esq)
 
-a = Arvore()
-n = int(input())
-for i in input().split():
-    v = int(i)
-    no = No(v)
-    a.add(a.raiz, no)
-a.preordem_invertida(a.raiz)
+arvore = Arvore()
+quantidade = int(input())
+for token in input().split():
+    valor = int(token)
+    no = No(valor)
+    arvore.add(arvore.raiz, no)
+arvore.preordem_invertida(arvore.raiz)
