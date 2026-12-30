@@ -12,23 +12,23 @@
 # In[1]:
 
 
-a = 51;
-print(f"Valor de {a}")
-a = 5.1
-print(f"Valor de {a}")
-a = "teste"
-print(f"Valor de {a}")
-a = 'teste'
-print(f"Valor de {a}")
+valor_exemplo = 51;
+print(f"Valor de {valor_exemplo}")
+valor_exemplo = 5.1
+print(f"Valor de {valor_exemplo}")
+valor_exemplo = "teste"
+print(f"Valor de {valor_exemplo}")
+valor_exemplo = 'teste'
+print(f"Valor de {valor_exemplo}")
 
 
 # In[2]:
 
 
 # outro exemplo de print
-b = 10
-print(f"Valor de {a} {b}")
-print("Valor de", a, b)
+primeiro_numero = 10
+print(f"Valor de {valor_exemplo} {primeiro_numero}")
+print("Valor de", valor_exemplo, primeiro_numero)
 
 
 # ### -----
@@ -38,14 +38,14 @@ print("Valor de", a, b)
 # In[3]:
 
 
-b = 17
-c = 5
-print(f"Valor de {c+b}")
-print(f"Valor de {c-b}")
-print(f"Valor de {c*b}")
-print(f"Valor de {b/c}")
-print(f"Valor de {round(b/c, ndigits=2)}")
-print(f"Valor de {b/c} {b%c}  {b//c}")
+primeiro_numero = 17
+segundo_numero = 5
+print(f"Valor de {segundo_numero+primeiro_numero}")
+print(f"Valor de {segundo_numero-primeiro_numero}")
+print(f"Valor de {segundo_numero*primeiro_numero}")
+print(f"Valor de {primeiro_numero/segundo_numero}")
+print(f"Valor de {round(primeiro_numero/segundo_numero, ndigits=2)}")
+print(f"Valor de {primeiro_numero/segundo_numero} {primeiro_numero%segundo_numero}  {primeiro_numero//segundo_numero}")
 print(f"Valor de {4**(0.5)}")
 
 
@@ -56,17 +56,17 @@ print(f"Valor de {4**(0.5)}")
 # In[4]:
 
 
-print(f"Valor de {c == b}")
-print(f"Valor de {c > b}")
-print(f"Valor de {c >= b}")
-print(f"Valor de {c < b}")
-print(f"Valor de {c <= b}")
-print(f"Valor de {c != b}")
-print(f"Valor de {not (c != b)}")
+print(f"Valor de {segundo_numero == primeiro_numero}")
+print(f"Valor de {segundo_numero > primeiro_numero}")
+print(f"Valor de {segundo_numero >= primeiro_numero}")
+print(f"Valor de {segundo_numero < primeiro_numero}")
+print(f"Valor de {segundo_numero <= primeiro_numero}")
+print(f"Valor de {segundo_numero != primeiro_numero}")
+print(f"Valor de {not (segundo_numero != primeiro_numero)}")
 
-print(f"Valor de {c != b and c < b}")
-print(f"Valor de {c != b and c > b}")
-print(f"Valor de {c != b or c > b}")
+print(f"Valor de {segundo_numero != primeiro_numero and segundo_numero < primeiro_numero}")
+print(f"Valor de {segundo_numero != primeiro_numero and segundo_numero > primeiro_numero}")
+print(f"Valor de {segundo_numero != primeiro_numero or segundo_numero > primeiro_numero}")
 
 
 # ### -----
@@ -76,17 +76,17 @@ print(f"Valor de {c != b or c > b}")
 # In[6]:
 
 
-c = 5
-b = 5
+segundo_numero = 5
+primeiro_numero = 5
 
-if (c > b):
-    resultado = c + b
+if (segundo_numero > primeiro_numero):
+    resultado = segundo_numero + primeiro_numero
     print(f"Resultado: {resultado}")
-elif c == b:
-    resultado = c ** b
+elif segundo_numero == primeiro_numero:
+    resultado = segundo_numero ** primeiro_numero
     print(f"Resultado {resultado}")
 else:
-    resultado = c - b
+    resultado = segundo_numero - primeiro_numero
     print(f"Resultado: {resultado}")
 
 
@@ -209,8 +209,8 @@ while i < len(vetor_intervalo):
 
 # criação de funções
 # usando parametros default
-def nova_funcao(a, b=1, c=1):
-  return (a+b)*c
+def nova_funcao(primeira_parcela, segunda_parcela=1, multiplicador=1):
+  return (primeira_parcela+segunda_parcela)*multiplicador
 
 
 # In[37]:
@@ -218,8 +218,8 @@ def nova_funcao(a, b=1, c=1):
 
 print(f"{nova_funcao(5)}")
 print(f"{nova_funcao(7,10,7)}")
-print(f"{nova_funcao(a = 8, c = 9)}")
-print(f"{nova_funcao(a = 7, b = 10, c = 7)}")
+print(f"{nova_funcao(primeira_parcela = 8, multiplicador = 9)}")
+print(f"{nova_funcao(primeira_parcela = 7, segunda_parcela = 10, multiplicador = 7)}")
 #print(f"{nova_funcao(b = 10, c = 7)}")
 
 
