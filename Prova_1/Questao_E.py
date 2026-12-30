@@ -3,8 +3,8 @@
 # import numpy as np
 
 class Celula:
-    def __init__(self, id):
-        self.id = id
+    def __init__(self, valor):
+        self.valor = valor
         self.next = None
         self.prev = None
 class Lista:
@@ -12,67 +12,67 @@ class Lista:
         self.head = None
         self.atual = None
     def move_esq(self):
-        if l.atual.prev == None:
-            tmp = Celula("b")
-            tmp.next = l.atual
-            l.atual.prev = tmp
-            l.head = tmp
-            l.atual = tmp
+        if lista.atual.prev == None:
+            nova_celula = Celula("b")
+            nova_celula.next = lista.atual
+            lista.atual.prev = nova_celula
+            lista.head = nova_celula
+            lista.atual = nova_celula
         else:
-            l.atual = l.atual.prev
+            lista.atual = lista.atual.prev
     def move_dir(self):
-        if l.atual.next == None:
-            tmp = Celula("b")
-            tmp.prev = l.atual
-            l.atual.next = tmp
-            l.atual = tmp
+        if lista.atual.next == None:
+            nova_celula = Celula("b")
+            nova_celula.prev = lista.atual
+            lista.atual.next = nova_celula
+            lista.atual = nova_celula
         else:
-            l.atual = l.atual.next
-    def transicao(self, s, d):
-        if s != "b":
-            l.atual.id = s
-            if d == "E":
+            lista.atual = lista.atual.next
+    def transicao(self, simbolo, direcao):
+        if simbolo != "b":
+            lista.atual.valor = simbolo
+            if direcao == "E":
                 self.move_esq()
             else:
                 self.move_dir()
         else:
-            if l.atual.prev == None or l.atual.next == None:
-                l.atual.id = s
-                if d == "E":
+            if lista.atual.prev == None or lista.atual.next == None:
+                lista.atual.valor = simbolo
+                if direcao == "E":
                     self.move_esq()
                 else:
                     self.move_dir()
-            elif l.atual.prev.id == "b" or l.atual.next.id == "b":
-                l.atual.id = s
-                if d == "E":
+            elif lista.atual.prev.valor == "b" or lista.atual.next.valor == "b":
+                lista.atual.valor = simbolo
+                if direcao == "E":
                     self.move_esq()
                 else:
                     self.move_dir()
             else:
-                if d == "E":
+                if direcao == "E":
                     self.move_esq()
                 else:
                     self.move_dir()
     def display(self):
-        tmp = self.head
-        while tmp != None:
-            if tmp.id != "b":
-                print(tmp.id, end="")
-            tmp = tmp.next
-l = Lista()
-for i in input():
-    cel = Celula(i)
-    if l.head == None:
-        l.head = cel
+        ponteiro = self.head
+        while ponteiro != None:
+            if ponteiro.valor != "b":
+                print(ponteiro.valor, end="")
+            ponteiro = ponteiro.next
+lista = Lista()
+for caractere in input():
+    nova_celula = Celula(caractere)
+    if lista.head == None:
+        lista.head = nova_celula
     else:
-        tmp = l.head
-        while tmp.next != None:
-            tmp = tmp.next
-        tmp.next = cel
-        cel.prev = tmp
-l.atual = l.head
-n = int(input())
-for i in range(0, n):
-    s, d = input().split()
-    l.transicao(s,d)
-l.display()
+        ponteiro = lista.head
+        while ponteiro.next != None:
+            ponteiro = ponteiro.next
+        ponteiro.next = nova_celula
+        nova_celula.prev = ponteiro
+lista.atual = lista.head
+quantidade_transicoes = int(input())
+for i in range(0, quantidade_transicoes):
+    simbolo, direcao = input().split()
+    lista.transicao(simbolo,direcao)
+lista.display()

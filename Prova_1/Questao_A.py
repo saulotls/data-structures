@@ -2,8 +2,8 @@ import numpy as np
 
 # Questao A - inverte lista
 class No:
-    def __init__(self, v):
-        self.id = v
+    def __init__(self, valor):
+        self.valor = valor
         self.next = None
 
 class Lista:
@@ -20,28 +20,28 @@ class Lista:
             no.next = self.tail
             self.head.next = no
         else:
-            tmp = self.head
-            while tmp.next != self.tail:
-                tmp = tmp.next
-            tmp.next = no
+            atual = self.head
+            while atual.next != self.tail:
+                atual = atual.next
+            atual.next = no
             no.next = self.tail
             
     def display(self):
         if self.head.next == self.tail:
             print("Lista vazia")
         else:
-            tmp = self.head.next
-            while tmp != self.tail:
-                print(tmp.id, end = " ")
-                tmp = tmp.next
-    def remove(self, x):
-        tmp = self.head.next
-        if x == 0:
-            self.head.next = tmp.next
+            atual = self.head.next
+            while atual != self.tail:
+                print(atual.valor, end = " ")
+                atual = atual.next
+    def remove(self, posicao):
+        atual = self.head.next
+        if posicao == 0:
+            self.head.next = atual.next
         else:
-            for i in np.arange(0, x-1):
-                tmp = tmp.next
-            tmp.next = tmp.next.next
+            for i in np.arange(0, posicao-1):
+                atual = atual.next
+            atual.next = atual.next.next
             
     def free_list(self):
         self.head = None
@@ -49,40 +49,40 @@ class Lista:
     def find_no(self, pos):
         if pos == -1:
             return self.head
-        tmp = self.head.next
+        atual = self.head.next
         for i in np.arange(0, pos):
-                tmp = tmp.next
-        return tmp    
+                atual = atual.next
+        return atual    
             
-    def inverte_sublista(self, x, y): #x e y inclusos
-        left = self.find_no(x-1)
-        right = self.find_no(y+1) #tá retornando certo?
-        no_x = self.find_no(x)
-        no_y = self.find_no(y)
-        while no_x != no_y:
-            no_i = no_x.next
-            no_x.next = right
-            right = no_x
-            no_x = no_i
-        no_y.next = right
-        left.next = no_y
+    def inverte_sublista(self, inicio, fim): #inicio e fim inclusos
+        left = self.find_no(inicio-1)
+        right = self.find_no(fim+1) #tá retornando certo?
+        no_inicio = self.find_no(inicio)
+        no_fim = self.find_no(fim)
+        while no_inicio != no_fim:
+            no_proximo = no_inicio.next
+            no_inicio.next = right
+            right = no_inicio
+            no_inicio = no_proximo
+        no_fim.next = right
+        left.next = no_fim
 
-N = int(input())
+tamanho = int(input())
 vetor = np.array(list(map(int, input().split())))
-l = Lista()
+lista = Lista()
 for i in vetor:
-    item = No(i)
-    l.append(item)
+    novo_no = No(i)
+    lista.append(novo_no)
 
-I = int(input()) #Numero de inversoes a serem realizadas
-for i in np.arange(0, I, 1):
-    X, Y = map(int, input().split()) # 0<=X<N-1 e 1<=Y<=N-1
-    l.inverte_sublista(X, Y)
+num_inversoes = int(input()) #Numero de inversoes a serem realizadas
+for i in np.arange(0, num_inversoes, 1):
+    inicio, fim = map(int, input().split()) # 0<=X<N-1 e 1<=Y<=N-1
+    lista.inverte_sublista(inicio, fim)
     #l.display()
     
-R = int(input()) #Numero de remoçoes a serem realizadas R = [1, N-1]
-for i in np.arange(0, R, 1):
-    X = int(input()) #posiçao a ser removida
-    l.remove(X)
+num_remocoes = int(input()) #Numero de remoçoes a serem realizadas R = [1, N-1]
+for i in np.arange(0, num_remocoes, 1):
+    posicao = int(input()) #posiçao a ser removida
+    lista.remove(posicao)
     #l.display()
-l.display()
+lista.display()

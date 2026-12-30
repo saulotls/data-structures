@@ -4,17 +4,17 @@ import sys
 #n = (n-1)+(n-2)
 #0, 1, 1, 2, 3, 5, 8, 13, ... 
 
-def fib(n):
-    if n == 0:
+def fib(posicao):
+    if posicao == 0:
         return 0
-    elif n == 1:
+    elif posicao == 1:
         return 1
     else:
-        return fib(n-1)+fib(n-2)
+        return fib(posicao-1)+fib(posicao-2)
 
 
-n = int(input())
-print(f"Fib({n}) = {fib(n)}")
+posicao = int(input())
+print(f"Fib({posicao}) = {fib(posicao)}")
 
 '''
 if __name__ == '__main__':

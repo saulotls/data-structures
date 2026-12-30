@@ -1,44 +1,44 @@
 class Elemento:
-    def __init__(self, v):
-        self.valor = v
+    def __init__(self, valor):
+        self.valor = valor
         self.prox = None
 
 class Fila:
     def __init__(self):
         self.inicio = None
 
-    def enfileirar(self, n): 
+    def enfileirar(self, novo_elemento): 
         if self.inicio is None:
-            self.inicio = n
+            self.inicio = novo_elemento
         else:
-            temp = self.inicio
-            while temp.prox:
-                temp = temp.prox
+            atual = self.inicio
+            while atual.prox:
+                atual = atual.prox
 
-            temp.prox = n
+            atual.prox = novo_elemento
 
     def desenfileirar(self):
         if self.inicio:
-            temp = self.inicio
-            self.inicio = temp.prox
-            return temp
+            removido = self.inicio
+            self.inicio = removido.prox
+            return removido
 
     def imprimir(self):
         print("Imprimindo fila...")
         if self.inicio:
-            temp = self.inicio
-            while temp:
-                print(f"{temp.valor}")
-                temp = temp.prox
+            atual = self.inicio
+            while atual:
+                print(f"{atual.valor}")
+                atual = atual.prox
 
-f = Fila()
-f.imprimir()
-f.enfileirar(Elemento(10))
-f.enfileirar(Elemento(100))
-f.enfileirar(Elemento(1000))
-f.enfileirar(Elemento(10000))
-f.imprimir()
-f.desenfileirar()
-f.imprimir()
-f.enfileirar(Elemento(50000))
-f.imprimir()
+fila = Fila()
+fila.imprimir()
+fila.enfileirar(Elemento(10))
+fila.enfileirar(Elemento(100))
+fila.enfileirar(Elemento(1000))
+fila.enfileirar(Elemento(10000))
+fila.imprimir()
+fila.desenfileirar()
+fila.imprimir()
+fila.enfileirar(Elemento(50000))
+fila.imprimir()

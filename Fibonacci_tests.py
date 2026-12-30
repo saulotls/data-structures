@@ -8,7 +8,7 @@
 
 
 
-fib = 3
-ant = 2
-prox = 3
-ntmp = 5
+fibonacci = 3
+anterior = 2
+proximo = 3
+posicao_atual = 5

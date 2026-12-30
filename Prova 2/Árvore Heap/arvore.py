@@ -1,6 +1,6 @@
 class No:
-    def __init__(self, v):
-        self.valor = v
+    def __init__(self, valor):
+        self.valor = valor
         self.esq = None
         self.dir = None
 
@@ -8,38 +8,38 @@ class Arvore:
     def __init__(self):
         self.raiz = None
 
-    def inserir(self, r, n):
+    def inserir(self, raiz_subarvore, novo_no):
         if self.raiz == None:
-            self.raiz = n
+            self.raiz = novo_no
         else:
-            if n.valor <= r.valor: # testa se esquerda
-                if r.esq == None:
-                    r.esq = n
+            if novo_no.valor <= raiz_subarvore.valor: # testa se esquerda
+                if raiz_subarvore.esq == None:
+                    raiz_subarvore.esq = novo_no
                 else:
-                    self.inserir(r.esq, n)
+                    self.inserir(raiz_subarvore.esq, novo_no)
             else: # testa se direita
-                if r.dir == None:
-                    r.dir = n
+                if raiz_subarvore.dir == None:
+                    raiz_subarvore.dir = novo_no
                 else:
-                    self.inserir(r.dir, n)
+                    self.inserir(raiz_subarvore.dir, novo_no)
 
-    def preordem(self, r):
-        if r:
-            print(f'{r.valor}')
-            self.preordem(r.esq)
-            self.preordem(r.dir)
+    def preordem(self, raiz_subarvore):
+        if raiz_subarvore:
+            print(f'{raiz_subarvore.valor}')
+            self.preordem(raiz_subarvore.esq)
+            self.preordem(raiz_subarvore.dir)
 
-a = Arvore()
-a.inserir(a.raiz, No(50))
-a.inserir(a.raiz, No(10))
-a.inserir(a.raiz, No(60))
-a.inserir(a.raiz, No(5))
-a.inserir(a.raiz, No(30))
-a.inserir(a.raiz, No(55))
-a.inserir(a.raiz, No(70))
-a.inserir(a.raiz, No(4))
-a.inserir(a.raiz, No(7))
-a.preordem(a.raiz)
+arvore = Arvore()
+arvore.inserir(arvore.raiz, No(50))
+arvore.inserir(arvore.raiz, No(10))
+arvore.inserir(arvore.raiz, No(60))
+arvore.inserir(arvore.raiz, No(5))
+arvore.inserir(arvore.raiz, No(30))
+arvore.inserir(arvore.raiz, No(55))
+arvore.inserir(arvore.raiz, No(70))
+arvore.inserir(arvore.raiz, No(4))
+arvore.inserir(arvore.raiz, No(7))
+arvore.preordem(arvore.raiz)
             
 
 

@@ -2,9 +2,9 @@ import numpy as np
 
 # Questao B - Mensagens Criptografadas
 class Letra: 
-    def __init__(self, crypt, rom):
-        self.id = crypt
-        self.roman = rom
+    def __init__(self, cifrada, romana):
+        self.cifrada = cifrada
+        self.romana = romana
         self.prev = None
         self.next = None
         
@@ -27,13 +27,13 @@ class Alfabet:
                 letra.prev = self.head
                 letra.next = self.head
             else:
-                tmp = self.head
-                while tmp.next != self.head:
-                    tmp = tmp.next
-                tmp.next = letra
+                atual = self.head
+                while atual.next != self.head:
+                    atual = atual.next
+                atual.next = letra
                 self.head.prev = letra
                 letra.next = self.head
-                letra.prev = tmp
+                letra.prev = atual
             
     def free_list(self):
         self.head = None
@@ -41,30 +41,30 @@ class Alfabet:
     def decifra(self, pal_cifra, chave):
         letra = self.head
         decifrada = ""
-        for i in pal_cifra:
-            while letra.id != i:
+        for caractere in pal_cifra:
+            while letra.cifrada != caractere:
                 letra = letra.next
             for j in np.arange(0, chave):
                 letra = letra.prev
-            decifrada += letra.roman
+            decifrada += letra.romana
         return decifrada
         
     def cifra(self, pal_roman, chave):
         letra = self.head
         cifrada = ""
-        for i in pal_roman:
-            while letra.roman != i:
+        for caractere in pal_roman:
+            while letra.romana != caractere:
                 letra = letra.next
             for j in np.arange(0, chave):
                 letra = letra.next
-            cifrada += letra.id
+            cifrada += letra.cifrada
         return cifrada
         
 
 alfabeto = Alfabet()
 for i in np.arange(0, 26):
-    id, r = input().split()
-    letra = Letra(id, r)
+    simbolo_cifrado, letra_romana = input().split()
+    letra = Letra(simbolo_cifrado, letra_romana)
     alfabeto.append(letra)
 
 chave = int(input())

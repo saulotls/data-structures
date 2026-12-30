@@ -1,68 +1,68 @@
 class Elemento:
-    def __init__(self, id, tempo):
-        self.id = id
+    def __init__(self, identificador, tempo):
+        self.identificador = identificador
         self.tempo = tempo
-        self.next = None
+        self.prox = None
     
 class Fila:
-    def __init__(self, A, B):
-        self.ini = None
-        self.last = None
+    def __init__(self, tempo_maximo, tempo_salvar):
+        self.inicio = None
+        self.fim = None
         self.tempo_total = 0
-        self.run_time = A
-        self.save_time = B
+        self.tempo_maximo = tempo_maximo
+        self.tempo_salvar = tempo_salvar
         self.letra = chr(ord("A") - 1)
     def input(self):
         for tempo in input().split():
             self.letra = chr(ord(self.letra) + 1)
-            id = self.letra
-            elem = Elemento(id, int(tempo))
-            if self.ini == None:
-                self.ini = elem
-            elif self.ini.next == None:
-                self.ini.next = elem
-                self.last = elem
+            identificador = self.letra
+            elemento = Elemento(identificador, int(tempo))
+            if self.inicio == None:
+                self.inicio = elemento
+            elif self.inicio.prox == None:
+                self.inicio.prox = elemento
+                self.fim = elemento
             else:
-                self.last.next = elem
-                self.last = elem
+                self.fim.prox = elemento
+                self.fim = elemento
 
     def update(self):
-        if self.ini.tempo >= self.run_time: # (tempo limite de execuçao do programa)
-            self.tempo_total += self.run_time
-            self.ini.tempo -= self.run_time
-            #tira self.ini da fila
-            if self.ini.tempo <= 0:
+        if self.inicio.tempo >= self.tempo_maximo: # (tempo limite de execuçao do programa)
+            self.tempo_total += self.tempo_maximo
+            self.inicio.tempo -= self.tempo_maximo
+            #tira self.inicio da fila
+            if self.inicio.tempo <= 0:
                 self.output()	
-                if self.ini.next:
-                    self.ini = self.ini.next
+                if self.inicio.prox:
+                    self.inicio = self.inicio.prox
                     #self.update()
                 else:
-                    self.ini = None
-                    self.last = None
+                    self.inicio = None
+                    self.fim = None
             #joga pro final da fila (ainda tem tempo)
             else:
-                self.tempo_total += self.save_time
-                if self.ini.next:
-                    self.last.next = self.ini
-                    self.last = self.ini
-                    temp = self.ini.next
-                    self.ini.next = None
-                    self.ini = temp
+                self.tempo_total += self.tempo_salvar
+                if self.inicio.prox:
+                    self.fim.prox = self.inicio
+                    self.fim = self.inicio
+                    proximo = self.inicio.prox
+                    self.inicio.prox = None
+                    self.inicio = proximo
                     #self.update()
-        else: #tempo do processo < A (tempo limite de execuçao do programa)
-            self.tempo_total += self.ini.tempo
+        else: #tempo do processo < tempo_maximo (tempo limite de execuçao do programa)
+            self.tempo_total += self.inicio.tempo
             self.output()
-            if self.ini.next:
-                self.ini = self.ini.next
+            if self.inicio.prox:
+                self.inicio = self.inicio.prox
                 #self.update()
             else:
-                self.ini = None
-                self.last = None
+                self.inicio = None
+                self.fim = None
     def output(self):
-        print(f'{self.ini.id} {self.tempo_total}')
+        print(f'{self.inicio.identificador} {self.tempo_total}')
 
-A, B = map(int, input().split())
-fila = Fila(A, B)
+tempo_maximo, tempo_salvar = map(int, input().split())
+fila = Fila(tempo_maximo, tempo_salvar)
 fila.input()
 while fila.head:
     fila.update()

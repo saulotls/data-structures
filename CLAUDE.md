@@ -30,6 +30,9 @@ com nomes pouco óbvios para nomes que façam sentido, arquivo por arquivo.
 - [ ] Aplicações da Prova 2
 - [ ] Revisão da Prova 1
 
+Renomeação de variáveis concluída em todos os arquivos `.py` e `.ipynb`; a revisão
+conceitual segue a lista acima.
+
 ## Convenções de nomenclatura adotadas
 
 - Nó de estrutura: `no`, `novo_no`, `atual` (para ponteiro de percurso)

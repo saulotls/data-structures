@@ -1,8 +1,8 @@
 
 class No:
-    def __init__(self, id, pri):
-        self.id = id
-        self.pri = pri
+    def __init__(self, identificador, prioridade):
+        self.identificador = identificador
+        self.prioridade = prioridade
         self.esq = None
         self.dir = None
         self.pai = None
@@ -18,20 +18,20 @@ class Fila:
 
     #pega elementos(nos) da arvore de cima pra baixo, esquerda pra direta
     #vai enfileirando e verificando se tem filhos até encontrar local vazio
-    def enfileirar(self, elem): 
+    def enfileirar(self, elemento): 
         if self.inicio is None:
-            self.inicio = elem
+            self.inicio = elemento
         else:
-            temp = self.inicio
-            while temp.prox:
-                temp = temp.prox
-            temp.prox = elem
+            atual = self.inicio
+            while atual.prox:
+                atual = atual.prox
+            atual.prox = elemento
     #se nao tem local vazio, tira no da fila (FIFO)
     def desenfileirar(self): #remove o primeiro da filha
         if self.inicio:
-            temp = self.inicio
-            self.inicio = temp.prox
-            return temp
+            removido = self.inicio
+            self.inicio = removido.prox
+            return removido
 
 class Heap:
     def __init__(self):
@@ -44,16 +44,16 @@ class Heap:
             self.inserir_subarvore(self.raiz, no)
     #usando fila, busca um local vazio para inserir
     #depois já dá o fix up para cumprir a propriedade da mini-heap
-    def inserir_subarvore(self, r, no):
-        f = Fila()
-        f.enfileirar(Elemento(r))
+    def inserir_subarvore(self, raiz_subarvore, no):
+        fila = Fila()
+        fila.enfileirar(Elemento(raiz_subarvore))
         procurar = True
         while procurar:
-            raiz_temp = (f.desenfileirar()).no #elemento.no
+            raiz_temp = (fila.desenfileirar()).no #elemento.no
             if raiz_temp.esq:
-                f.enfileirar(Elemento(raiz_temp.esq))
+                fila.enfileirar(Elemento(raiz_temp.esq))
                 if raiz_temp.dir:
-                    f.enfileirar(Elemento(raiz_temp.dir))
+                    fila.enfileirar(Elemento(raiz_temp.dir))
                 else: # se direita eh None
                     raiz_temp.dir = no
                     no.pai = raiz_temp
@@ -64,29 +64,29 @@ class Heap:
                 no.pai = raiz_temp
                 self.fix_up(no)
                 procurar = False
-    #ajeita arvore obrigando nós pai a terem prioridade mais alta (pai.pri < filhos.pri)
+    #ajeita arvore obrigando nós pai a terem prioridade mais alta (pai.prioridade < filhos.prioridade)
     def fix_up(self, no):
         if no.pai:
-            if no.pri < no.pai.pri:
-                temp = No(no.pai.id, no.pai.pri)
-                no.pai.pri = no.pri
-                no.pai.id = no.id
-                no.pri = temp.pri
-                no.id = temp.id
+            if no.prioridade < no.pai.prioridade:
+                copia_pai = No(no.pai.identificador, no.pai.prioridade)
+                no.pai.prioridade = no.prioridade
+                no.pai.identificador = no.identificador
+                no.prioridade = copia_pai.prioridade
+                no.identificador = copia_pai.identificador
                 self.fix_up(no.pai)
 
     #implementar remoçao de nó --que já foi processado--
     def find_last(self):
-        r = self.raiz
-        f = Fila()
-        f.enfileirar(Elemento(r))
+        raiz = self.raiz
+        fila = Fila()
+        fila.enfileirar(Elemento(raiz))
         procurar = True
         while procurar:
-            raiz_temp = (f.desenfileirar()).no #elemento.no
+            raiz_temp = (fila.desenfileirar()).no #elemento.no
             if raiz_temp.esq:
-                f.enfileirar(Elemento(raiz_temp.esq))
+                fila.enfileirar(Elemento(raiz_temp.esq))
                 if raiz_temp.dir:
-                    f.enfileirar(Elemento(raiz_temp.dir))
+                    fila.enfileirar(Elemento(raiz_temp.dir))
                 else: # se direita eh None
                     ultimo = raiz_temp.esq
                     raiz_temp.esq = None
@@ -98,53 +98,53 @@ class Heap:
                 else: #filho da direita
                     raiz_temp.pai.dir = None
                 procurar = False
-        self.raiz.id = ultimo.id
-        self.raiz.pri = ultimo.pri
+        self.raiz.identificador = ultimo.identificador
+        self.raiz.prioridade = ultimo.prioridade
     
-    def fix_down(self, r):
-        if r.esq:
+    def fix_down(self, raiz_subarvore):
+        if raiz_subarvore.esq:
             #se tem filhos esq e dir
-            if r.dir:
-                if r.pri > r.esq.pri or r.pri > r.dir.pri: 
-                    if r.esq.pri < r.dir.pri:
-                        menor = r.esq
+            if raiz_subarvore.dir:
+                if raiz_subarvore.prioridade > raiz_subarvore.esq.prioridade or raiz_subarvore.prioridade > raiz_subarvore.dir.prioridade: 
+                    if raiz_subarvore.esq.prioridade < raiz_subarvore.dir.prioridade:
+                        menor = raiz_subarvore.esq
                     else:
-                        menor = r.dir
-                    temp = No(r.id, r.pri)
-                    r.id = menor.id
-                    r.pri = menor.pri
-                    menor.id = temp.id
-                    menor.pri = temp.pri
+                        menor = raiz_subarvore.dir
+                    copia_pai = No(raiz_subarvore.identificador, raiz_subarvore.prioridade)
+                    raiz_subarvore.identificador = menor.identificador
+                    raiz_subarvore.prioridade = menor.prioridade
+                    menor.identificador = copia_pai.identificador
+                    menor.prioridade = copia_pai.prioridade
                     self.fix_down(menor)
             # tem filho esq e nao tem filho dir
             #entao sobe filho esq pro lugar do pai
-            elif r.pri > r.esq.pri:
-                menor = r.esq
-                temp = No(r.id, r.pri)
-                r.id = menor.id
-                r.pri = menor.pri
-                menor.id = temp.id
-                menor.pri = temp.pri
+            elif raiz_subarvore.prioridade > raiz_subarvore.esq.prioridade:
+                menor = raiz_subarvore.esq
+                copia_pai = No(raiz_subarvore.identificador, raiz_subarvore.prioridade)
+                raiz_subarvore.identificador = menor.identificador
+                raiz_subarvore.prioridade = menor.prioridade
+                menor.identificador = copia_pai.identificador
+                menor.prioridade = copia_pai.prioridade
                 self.fix_down(menor)
                 
         
-    def preordem(self, r):
-        if r:
-            print(f'{r.id} {r.pri}')
-            self.preordem(r.esq)
-            self.preordem(r.dir)
+    def preordem(self, raiz_subarvore):
+        if raiz_subarvore:
+            print(f'{raiz_subarvore.identificador} {raiz_subarvore.prioridade}')
+            self.preordem(raiz_subarvore.esq)
+            self.preordem(raiz_subarvore.dir)
 
-n, q  = map(int, input().split())
-h = Heap()
-count = 0 #contador para frequencia do processador (q)
-for i in range(n):
-    id, pri = input().split()
-    pri = int(pri)
-    no = No(id, pri)
+quantidade, frequencia  = map(int, input().split())
+heap = Heap()
+count = 0 #contador para frequencia do processador (frequencia)
+for i in range(quantidade):
+    identificador, prioridade = input().split()
+    prioridade = int(prioridade)
+    no = No(identificador, prioridade)
     count += 1
-    h.inserir(no)
-    if count == q:
-        ultimo = h.find_last()
-        h.fix_down(h.raiz)
+    heap.inserir(no)
+    if count == frequencia:
+        ultimo = heap.find_last()
+        heap.fix_down(heap.raiz)
         count = 0
-h.preordem(h.raiz)
+heap.preordem(heap.raiz)

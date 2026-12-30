@@ -69,18 +69,18 @@ match [n == 0, n == 1, n >= 2]:
         print(fib)
 '''
 # ALg aceito pelo jude
-n = int(input())
-if n == 0:
-    fib = 0
-    print(fib)
-if n == 1:
-    fib = 1
-    print(fib)
-if n >= 2:
-    ant = 0
-    prox = 1       
-    for i in range(2, n+1, 1):
-        fib = ant + prox
-        ant = prox
-        prox = fib
-    print(fib)
+posicao = int(input())
+if posicao == 0:
+    fibonacci = 0
+    print(fibonacci)
+if posicao == 1:
+    fibonacci = 1
+    print(fibonacci)
+if posicao >= 2:
+    anterior = 0
+    proximo = 1       
+    for i in range(2, posicao+1, 1):
+        fibonacci = anterior + proximo
+        anterior = proximo
+        proximo = fibonacci
+    print(fibonacci)

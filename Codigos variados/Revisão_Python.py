@@ -12,23 +12,23 @@
 # In[1]:
 
 
-a = 51;
-print(f"Valor de {a}")
-a = 5.1
-print(f"Valor de {a}")
-a = "teste"
-print(f"Valor de {a}")
-a = 'teste'
-print(f"Valor de {a}")
+valor_exemplo = 51;
+print(f"Valor de {valor_exemplo}")
+valor_exemplo = 5.1
+print(f"Valor de {valor_exemplo}")
+valor_exemplo = "teste"
+print(f"Valor de {valor_exemplo}")
+valor_exemplo = 'teste'
+print(f"Valor de {valor_exemplo}")
 
 
 # In[2]:
 
 
 # outro exemplo de print
-b = 10
-print(f"Valor de {a} {b}")
-print("Valor de", a, b)
+primeiro_numero = 10
+print(f"Valor de {valor_exemplo} {primeiro_numero}")
+print("Valor de", valor_exemplo, primeiro_numero)
 
 
 # ### -----
@@ -38,14 +38,14 @@ print("Valor de", a, b)
 # In[3]:
 
 
-b = 17
-c = 5
-print(f"Valor de {c+b}")
-print(f"Valor de {c-b}")
-print(f"Valor de {c*b}")
-print(f"Valor de {b/c}")
-print(f"Valor de {round(b/c, ndigits=2)}")
-print(f"Valor de {b/c} {b%c}  {b//c}")
+primeiro_numero = 17
+segundo_numero = 5
+print(f"Valor de {segundo_numero+primeiro_numero}")
+print(f"Valor de {segundo_numero-primeiro_numero}")
+print(f"Valor de {segundo_numero*primeiro_numero}")
+print(f"Valor de {primeiro_numero/segundo_numero}")
+print(f"Valor de {round(primeiro_numero/segundo_numero, ndigits=2)}")
+print(f"Valor de {primeiro_numero/segundo_numero} {primeiro_numero%segundo_numero}  {primeiro_numero//segundo_numero}")
 print(f"Valor de {4**(0.5)}")
 
 
@@ -56,17 +56,17 @@ print(f"Valor de {4**(0.5)}")
 # In[4]:
 
 
-print(f"Valor de {c == b}")
-print(f"Valor de {c > b}")
-print(f"Valor de {c >= b}")
-print(f"Valor de {c < b}")
-print(f"Valor de {c <= b}")
-print(f"Valor de {c != b}")
-print(f"Valor de {not (c != b)}")
+print(f"Valor de {segundo_numero == primeiro_numero}")
+print(f"Valor de {segundo_numero > primeiro_numero}")
+print(f"Valor de {segundo_numero >= primeiro_numero}")
+print(f"Valor de {segundo_numero < primeiro_numero}")
+print(f"Valor de {segundo_numero <= primeiro_numero}")
+print(f"Valor de {segundo_numero != primeiro_numero}")
+print(f"Valor de {not (segundo_numero != primeiro_numero)}")
 
-print(f"Valor de {c != b and c < b}")
-print(f"Valor de {c != b and c > b}")
-print(f"Valor de {c != b or c > b}")
+print(f"Valor de {segundo_numero != primeiro_numero and segundo_numero < primeiro_numero}")
+print(f"Valor de {segundo_numero != primeiro_numero and segundo_numero > primeiro_numero}")
+print(f"Valor de {segundo_numero != primeiro_numero or segundo_numero > primeiro_numero}")
 
 
 # ### -----
@@ -76,18 +76,18 @@ print(f"Valor de {c != b or c > b}")
 # In[6]:
 
 
-c = 5
-b = 5
+segundo_numero = 5
+primeiro_numero = 5
 
-if (c > b):
-    d = c + b
-    print(f"Resultado: {d}")
-elif c == b:
-    d = c ** b
-    print(f"Resultado {d}")
+if (segundo_numero > primeiro_numero):
+    resultado = segundo_numero + primeiro_numero
+    print(f"Resultado: {resultado}")
+elif segundo_numero == primeiro_numero:
+    resultado = segundo_numero ** primeiro_numero
+    print(f"Resultado {resultado}")
 else:
-    d = c - b
-    print(f"Resultado: {d}")
+    resultado = segundo_numero - primeiro_numero
+    print(f"Resultado: {resultado}")
 
 
 # ### -----
@@ -121,20 +121,20 @@ print(f"{raiz(4)}")
 ### vetores --> numpy
 import numpy as np
 
-v1 = np.zeros(3)
-print(v1)
+vetor_zeros = np.zeros(3)
+print(vetor_zeros)
 
-v2 = np.ones(3)
-print(v2)
+vetor_uns = np.ones(3)
+print(vetor_uns)
 
-v3 = np.arange(5)
-print(v3)
+vetor_sequencia = np.arange(5)
+print(vetor_sequencia)
 
-v4 = np.arange(2,5)
-print(v4)
+vetor_intervalo = np.arange(2,5)
+print(vetor_intervalo)
 
-v5 = np.repeat("teste", 10)
-print(v5)
+vetor_texto = np.repeat("teste", 10)
+print(vetor_texto)
 
 
 # In[21]:
@@ -174,29 +174,29 @@ np.array([1,2,3,4])
 
 # estruturas de controle
 
-for i in v4:
-    print(f"Valor: {i}")
+for valor in vetor_intervalo:
+    print(f"Valor: {valor}")
 
 
 # In[28]:
 
 
-for i in np.arange(len(v4)): 
-    print(f"Indice: {i} | Valor: {v4[i]}")
+for i in np.arange(len(vetor_intervalo)): 
+    print(f"Indice: {i} | Valor: {vetor_intervalo[i]}")
 
 
 # In[12]:
 
 
-[print(i) for i in v3]
+[print(valor) for valor in vetor_sequencia]
 
 
 # In[30]:
 
 
 i = 0
-while i < len(v4):
-    print(v4[i])
+while i < len(vetor_intervalo):
+    print(vetor_intervalo[i])
     i += 1
 
 
@@ -209,8 +209,8 @@ while i < len(v4):
 
 # criação de funções
 # usando parametros default
-def nova_funcao(a, b=1, c=1):
-  return (a+b)*c
+def nova_funcao(primeira_parcela, segunda_parcela=1, multiplicador=1):
+  return (primeira_parcela+segunda_parcela)*multiplicador
 
 
 # In[37]:
@@ -218,8 +218,8 @@ def nova_funcao(a, b=1, c=1):
 
 print(f"{nova_funcao(5)}")
 print(f"{nova_funcao(7,10,7)}")
-print(f"{nova_funcao(a = 8, c = 9)}")
-print(f"{nova_funcao(a = 7, b = 10, c = 7)}")
+print(f"{nova_funcao(primeira_parcela = 8, multiplicador = 9)}")
+print(f"{nova_funcao(primeira_parcela = 7, segunda_parcela = 10, multiplicador = 7)}")
 #print(f"{nova_funcao(b = 10, c = 7)}")
 
 
@@ -271,11 +271,11 @@ np.arange(12).reshape(4,3).astype(float) #4x3
 # In[47]:
 
 
-m1 = np.zeros(12).reshape(4,3)
-print(m1)
+matriz_zeros = np.zeros(12).reshape(4,3)
+print(matriz_zeros)
 
-m2 = np.arange(12).reshape(4,3)
-print(m2)
+matriz_sequencia = np.arange(12).reshape(4,3)
+print(matriz_sequencia)
 
 
 # In[30]:
@@ -283,52 +283,52 @@ print(m2)
 
 # acessando valores na linha 2 e coluna 2
 # lembrem-se que o índice começa do valor 0
-m2[2,2]
+matriz_sequencia[2,2]
 
 
 # In[48]:
 
 
 # recuperando apenas a 1a linha
-m2[0, :]
+matriz_sequencia[0, :]
 
 
 # In[32]:
 
 
 # recuperando apenas os valores da 1a linha e das 2 primeiras colunas
-m2[0, 0:2]
+matriz_sequencia[0, 0:2]
 
 
 # In[33]:
 
 
 # recuperando apenas os valores da 1a coluna
-m2[:, 0]
+matriz_sequencia[:, 0]
 
 
 # In[51]:
 
 
-print(m1)
+print(matriz_zeros)
 print("----")
-print(m2)
+print(matriz_sequencia)
 
 
 # In[53]:
 
 
 # concatenando duas matrizes
-m3 = np.append(m1, m2, axis=1)
-m3
+matriz_concatenada = np.append(matriz_zeros, matriz_sequencia, axis=1)
+matriz_concatenada
 
 
 # In[43]:
 
 
-print(f"m1 = {m1.shape}")
-print(f"m2 = {m2.shape}")
-print(f"m3 = {m3.shape}")
+print(f"m1 = {matriz_zeros.shape}")
+print(f"m2 = {matriz_sequencia.shape}")
+print(f"m3 = {matriz_concatenada.shape}")
 
 
 # ### -----
@@ -339,7 +339,7 @@ print(f"m3 = {m3.shape}")
 
 
 #salvando em arquivo
-np.savetxt("teste.csv", m3, delimiter=",")
+np.savetxt("teste.csv", matriz_concatenada, delimiter=",")
 
 
 # In[55]:
