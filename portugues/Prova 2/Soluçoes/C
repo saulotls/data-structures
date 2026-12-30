@@ -1,0 +1,92 @@
+
+class No:
+    def __init__(self, valor):
+        self.valor = valor
+        self.esq = None
+        self.dir = None
+        self.pai = None
+
+class Arvore:
+    def __init__(self):
+        self.raiz = self.nova_arvore()
+    
+    def nova_arvore(self):
+        return None
+    
+    def limpar_arvore(self):
+        self.raiz = None
+
+    def adicionar(self, raiz_subarvore, no):
+        if self.raiz == None:
+            self.raiz = no
+        else:
+            if no.valor <= raiz_subarvore.valor: # testa se esquerda
+                if raiz_subarvore.esq == None:
+                    raiz_subarvore.esq = no
+                    no.pai = raiz_subarvore
+                else:
+                    self.adicionar(raiz_subarvore.esq, no)
+            else: # testa se direita
+                if raiz_subarvore.dir == None:
+                    raiz_subarvore.dir = no
+                    no.pai = raiz_subarvore
+                else:
+                    self.adicionar(raiz_subarvore.dir, no)
+    
+    def buscar_valor(self, raiz_subarvore, valor_busca):
+        if raiz_subarvore:
+            if valor_busca == raiz_subarvore.valor:
+                return raiz_subarvore
+            no_id = self.buscar_valor(raiz_subarvore.esq, valor_busca)
+            if no_id:
+                return no_id
+            no_id = self.buscar_valor(raiz_subarvore.dir, valor_busca)
+            if no_id:
+                return no_id
+            
+    def ancestral_comum_mais_proximo(self, raiz_subarvore, valor_x, valor_y):
+        no_x = self.buscar_valor(raiz_subarvore, valor_x)
+        no_y = self.buscar_valor(raiz_subarvore, valor_y)
+        if not no_x and not no_y:
+            return "NENHUM"
+        elif no_x and not no_y:
+            return valor_x
+        elif no_y and not no_x:
+            return valor_y
+        #caso encontre ambos
+        #tem que procurar pai
+        else:
+            if valor_x > valor_y:
+                maior = no_x
+                menor = no_y
+            else:
+                maior = no_y
+                menor = no_x
+            while 1: #vai achar obrigatoriamente, pois valor_x e valor_y estao na arvore
+                if maior == menor: #gambiarra pra otimizar enviando so o maior.esq na funcao find_id. nao procurar do lado direito...
+                    # maior = maior.pai quem diria que a definicao de ancestral mudou...
+                    break
+                achou = self.buscar_valor(maior.esq, menor.valor) 
+                if achou:
+                    break
+                maior = maior.pai
+            return maior.valor
+
+
+quantidade = int(input())
+arvore = Arvore()
+for item in input().split():
+    valor = int(item)
+    no = No(valor)
+    arvore.adicionar(arvore.raiz, no)
+valor_x, valor_y = map(int, input().split())
+#casos em que ou valor_x ou valor_y é raiz, portanto um é pai do outro(nao tem pai em comum)
+#vou fazer sem esperar que um dos dois possa ser o ancestral comum, pois nao faz sentido
+#De acordo com o exemplo 2, nao só valor_x pode ser ancestral de si proprio, como pode estar na
+#raiz da árvore...
+if valor_x == arvore.raiz.valor:
+    print(valor_x)
+elif valor_y == arvore.raiz.valor:
+    print(valor_y) 
+else:
+    print(arvore.ancestral_comum_mais_proximo(arvore.raiz, valor_x, valor_y))
