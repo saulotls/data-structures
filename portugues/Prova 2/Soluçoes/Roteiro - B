@@ -1,0 +1,63 @@
+B - Escalonador de Processos [fila dinamica]
+	-Como iterar uma variável alfabeticamente de A a Z
+		-Usando funcoes embutidas chr() e ord()
+
+	-Entrada
+		-Somatório do tempo
+			-self.tempo_total
+			-A e B, que estao em unidade de tempo -> segundos
+		-Pilha
+			-Elementos
+				-Propriedaddes
+					-Tempo de execucao
+						-Inteiros que estao em unidade de tempo -> segundos
+					-Identificadores (A a Z)
+				-ponteiro para prox
+			-Ponteiro Cabeça
+			-Ponteiro Cauda
+		-Roteiro
+			1)Entrada A e B
+			Entrada na fila cabeca,prox,cauda = No(id, tempo)
+			2)ler cabeca
+			3)ler x (self.cabeca.prox == None)
+				if not self.cabeca.prox
+					-x.id = 
+					-self.cabeca.prox = x
+					-self.cauda = x
+			4)ler x (self.cauda) #x.prox = None
+				-self.cauda.prox = x
+				-self.cauda = x
+				
+				
+	-Atualizar(self)
+		-Percorre a lista atualizando-a (loop/funcao)
+			-if self.cabeca.tempo >= A (tempo limite de execuçao do programa)
+				-self.tempo_total += A+B
+				-self.cabeca.tempo -= A
+				#tira self.cabeca da fila
+				-if self.cabeca.tempo <= 0
+					-if self.cabeca.prox == None
+						-self.imprimir_saida()	
+					-else
+						-self.cabeca = self.cabeca.prox
+						-self.atualizar()
+				#joga pro final da fila (ainda tem tempo)
+				-else
+					-if self.cabeca.prox == None
+						-self.atualizar()	
+					-else
+						-self.cauda.prox = self.cabeca
+						-self.cauda = self.cabeca
+						-temp = self.cabeca.prox
+						-self.cabeca.prox = None
+						-self.cabeca = temp
+						-self.updaet()
+			-else tempo do processo < A (tempo limite de execuçao do programa)
+				-self.tempo_total += self.cabeca.tempo
+				-if self.cabeca.prox == None
+					-self.imprimir_saida()
+				-else
+					self.cabeca = self.cabeca.prox
+					atualizar()
+	-Saída(self)
+		-print(self.cabeca.id, " ", self.tempo_total)

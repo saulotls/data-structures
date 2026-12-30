@@ -1,0 +1,47 @@
+class No:
+    def __init__(self, valor):
+        self.valor = valor
+        self.prox = None
+
+    def imprimir(self):
+        return(f"Valor: {self.valor}")
+
+class Lista:
+    def __init__(self):
+        self.cabeca = None
+
+    def inserir(self, novo_no):
+        if self.cabeca == None:
+            self.cabeca = novo_no
+        else:
+            novo_no.prox = self.cabeca
+            self.cabeca = novo_no
+
+    def imprimir(self):
+        if self.cabeca == None:
+            print("Lista vazia")
+        else:
+            atual = self.cabeca
+            while atual != None:
+                print(atual.imprimir())
+                atual = atual.prox
+
+def principal():
+    lista = Lista()
+    lista.imprimir()
+    lista.inserir(No(10))
+    lista.inserir(No(100))
+    lista.inserir(No(1000))
+    lista.imprimir()
+
+if __name__ == "__main__":
+    principal()
+            
+
+
+
+
+
+
+
+
